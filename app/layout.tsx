@@ -1,15 +1,19 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Lora, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+// Using Lora as a beautiful, free alternative to Bookman Old Style
+const _serifFont = Lora({
+  subsets: ["latin"],
+  weight: ['400', '500', '600', '700']
+});
+
+const _jetbrainsMono = JetBrains_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: 'CodeExplain - AI Code Analysis',
-  description: 'Analyze, understand, and improve your code with AI-powered insights',
-  generator: 'v0.app',
+  description: 'Analyze, understand, and improve your code with AI-powered insights'
   icons: {
     icon: [
       {
@@ -35,8 +39,9 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className="font-sans antialiased">
+    <html lang="en" className="dark">
+      {/* We apply the serif font globally to the body */}
+      <body className={`${_serifFont.className} antialiased`}>
         {children}
         <Analytics />
       </body>
